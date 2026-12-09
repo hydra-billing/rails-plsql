@@ -36,7 +36,7 @@ module ActiveRecord
         if function
           arguments_metadata = function.arguments[0].sort_by {|arg| arg[1][:position]}
           arguments = arguments_metadata.map do |arg_name, argument|
-            OracleEnhanced::Column.new(arg_name.to_s, nil, fetch_type_metadata(argument[:data_type]), table)
+            OracleEnhanced::Column.new(arg_name.to_s, nil, nil, fetch_type_metadata(argument[:data_type]), table)
           end
 
           element = function.return && function.return[:element]
@@ -53,7 +53,7 @@ module ActiveRecord
           end
 
           return_columns.map do |col|
-            OracleEnhanced::Column.new(col[:name].to_s, nil, fetch_type_metadata(col[:data_type]), table)
+            OracleEnhanced::Column.new(col[:name].to_s, nil, nil, fetch_type_metadata(col[:data_type]), table)
           end + arguments
         else
           raise error.class, error.message

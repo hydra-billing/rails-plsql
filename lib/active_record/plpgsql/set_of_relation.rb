@@ -26,7 +26,7 @@ module ActiveRecord::PLPGSQL
     attr_accessor :set_of_arguments_values
 
     def where(opts, *rest)
-      return super unless @klass.set_of? && set_of_arguments.any?
+      return super unless klass.set_of? && set_of_arguments.any?
 
       set_of_args = set_of_arguments_names.map(&:to_sym)
       normalized_opts = normalize_arguments_conditions(opts, set_of_args)
@@ -53,7 +53,7 @@ module ActiveRecord::PLPGSQL
     end
 
     def where!(opts, *rest)
-      return super unless @klass.set_of? && set_of_arguments.any?
+      return super unless klass.set_of? && set_of_arguments.any?
 
       set_of_args = set_of_arguments_names.map(&:to_sym)
       normalized_opts = normalize_arguments_conditions(opts, set_of_args)
@@ -103,16 +103,16 @@ module ActiveRecord::PLPGSQL
     end
 
     def build_from
-      if @klass.set_of?
-        @klass.arel_table
+      if klass.set_of?
+        klass.arel_table
       else
         super
       end
     end
 
     def table
-      if @klass.set_of?
-        @klass.arel_table
+      if klass.set_of?
+        klass.arel_table
       else
         super
       end
@@ -124,7 +124,7 @@ module ActiveRecord::PLPGSQL
     end
 
     def exec_queries
-      return super unless @klass.set_of? && !set_of_arguments.empty?
+      return super unless klass.set_of? && !set_of_arguments.empty?
       return @records if loaded?
       super
       return @records if @records.empty?

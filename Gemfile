@@ -4,7 +4,7 @@ gemspec
 
 gem 'ruby-oci8', '~> 2.1', platform: :mri
 gem 'ruby-plsql', '~> 0.6', github: 'hydra-billing/ruby-plsql', branch: 'HUPO-1039'
-gem 'railties', '~> 7.2.0'
+gem 'railties', '~> 8.1.0'
 
 group :test do
   gem 'rspec'

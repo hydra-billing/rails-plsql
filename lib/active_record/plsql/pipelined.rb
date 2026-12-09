@@ -113,7 +113,7 @@ module ActiveRecord::PLSQL
         arguments_metadata = pipelined_function.arguments[0].sort_by {|arg| arg[1][:position]}
         arguments_metadata.map do |name, argument|
           ActiveRecord::ConnectionAdapters::OracleEnhanced::Column.new(
-            name.to_s, nil, fetch_type_metadata(argument[:data_type]), pipelined_function_name
+            name.to_s, nil, nil, fetch_type_metadata(argument[:data_type]), pipelined_function_name
           )
         end
       end
